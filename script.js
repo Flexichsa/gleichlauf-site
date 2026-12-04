@@ -3,7 +3,12 @@
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const root = document.documentElement;
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const erzwungen = /[?&]bewegung=1/.test(location.search);   // nur für Vorschau/Tests; der Kopf der Seite setzt dieselbe Klasse
+  const setMotion = () => root.classList.toggle("motion", !mq.matches || erzwungen);
+  setMotion(); mq.addEventListener?.("change", setMotion);
+  const reduce = { get matches() { return !root.classList.contains("motion"); }, addEventListener: (t, f) => mq.addEventListener?.(t, f) };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const gross = (n) => n.toLocaleString("de-CH");
   const fmt = (n, d = 0) => n.toLocaleString("de-CH", { maximumFractionDigits: d, minimumFractionDigits: d }).replace(/[’‘]/g, "'");
@@ -50,6 +55,11 @@
   const stage = $("#stage");
   const tabs = $$('[role="tab"]');
   const ctrl = $("#stage-pause");
+  /* Die Karte folgt weich der Höhe ihres Inhalts, statt eine feste Höhe mit Leerraum zu halten */
+  const frame = $("#stage-frame");
+  const fit = () => { frame.style.height = (stage.offsetHeight + 2) + "px"; };
+  if ("ResizeObserver" in window) new ResizeObserver(fit).observe(stage);
+  fit();
   const x = (n) => $(`[data-x="${n}"]`, stage);
   let current = "offerte", token = 0, userPaused = false, offscreen = false, autoplay = true, state = "idle";
   const waiters = [];
@@ -101,6 +111,7 @@
     ctrl.dataset.state = s === "running" && userPaused ? "paused" : s;
     if (s === "running") { txt.textContent = userPaused ? "Weiter" : "Pause"; ctrl.setAttribute("aria-pressed", String(userPaused)); }
     else { txt.textContent = "Nochmal abspielen"; ctrl.setAttribute("aria-pressed", "false"); }
+    ctrl.title = txt.textContent;
   }
   function showEnd() {
     stage.classList.add("st-instant", "st-in", "st-read", "st-out", "st-press", "st-done");
@@ -273,13 +284,19 @@
     ziel: { postfach: ["Entwurf im Postfach", "und legt das Ergebnis als Entwurf in deinem Postfach ab"], buchhaltung: ["Deine Buchhaltung", "und übergibt das Ergebnis deiner Buchhaltung zur Übernahme"], excel: ["Deine Excel-Liste", "und trägt das Ergebnis in deine Excel-Liste ein"], team: ["Mail an dein Team", "und schickt das Ergebnis per Mail an dein Team"] }
   };
   const wahl = { trig: "pdf", akt: "lesen", ziel: "postfach" };
+  const flow = $("#flow");
+  const STUFEN = [0, 520, 1000, 1480];   // Station 1 sofort, die Spuren erreichen die nächsten nacheinander
+  function laufe() {
+    flow.classList.remove("run"); void flow.offsetWidth; flow.classList.add("run");
+    $$(".flow .node").forEach((n, i) => { n.classList.remove("pulse"); setTimeout(() => n.classList.add("pulse"), STUFEN[i]); setTimeout(() => n.classList.remove("pulse"), STUFEN[i] + 560); });
+  }
   const bauMail = $("#build-mail"), bauSatz = $("#build-sentence");
   function baue(animiert) {
     ["trig", "akt", "ziel"].forEach((g) => { $("#n-" + g).textContent = BAU[g][wahl[g]][0]; });
     const satz = `${BAU.trig[wahl.trig][1]} ${BAU.akt[wahl.akt][1]} ${BAU.ziel[wahl.ziel][1]}. Danach gibt dein Team frei.`;
     bauSatz.textContent = satz;
     bauMail.href = `mailto:${MAIL}?subject=${encodeURIComponent("Ablauf besprechen")}&body=${encodeURIComponent("Hallo Felix\n\nIch habe auf deiner Seite einen Ablauf zusammengestellt:\n" + satz + "\n\nDas würde ich gerne mit dir besprechen.\n")}`;
-    if (animiert && !reduce.matches) $$(".flow .node").forEach((n, i) => { n.classList.remove("pulse"); setTimeout(() => n.classList.add("pulse"), 90 * i); setTimeout(() => n.classList.remove("pulse"), 90 * i + 520); });
+    if (animiert && !reduce.matches) laufe();
   }
   $$("[data-g]").forEach((b) => b.addEventListener("click", () => {
     wahl[b.dataset.g] = b.dataset.v;
@@ -301,12 +318,17 @@
     setTimeout(() => { kopieMsg.textContent = ""; }, 2600);
   });
 
-  /* ---------- Einblenden beim Scrollen und Lesefortschritt (nur ohne «Bewegung reduzieren») ---------- */
+  /* ---------- Kopfzeile: feine Linie erst beim Scrollen ---------- */
+  const kopf = $(".top");
+  const linie = () => kopf.classList.toggle("stuck", scrollY > 8);
+  addEventListener("scroll", linie, { passive: true }); linie();
+
+  /* ---------- Trenner-Spuren zeichnen sich einmal, Baukasten läuft einmal, Lesefortschritt (nur mit Bewegung) ---------- */
   if (!reduce.matches && "IntersectionObserver" in window) {
-    const ziele = $$(".case, .steps li, .plain li, .sec h2, .sec .sec-lead, .calc-out, .close-chips, .two > div, .try-in, .try-out, .build-groups, .flow, .build-sentence, .faq details");
-    ziele.forEach((e, i) => { e.classList.add("reveal"); e.style.setProperty("--d", (i % 4) * 70 + "ms"); });
-    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    ziele.forEach((e) => io.observe(e));
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
+    $$(".case, .steps li").forEach((e) => io.observe(e));
+    const baukasten = new IntersectionObserver((es) => { if (es[0].isIntersecting) { laufe(); baukasten.disconnect(); } }, { threshold: 0.5 });
+    baukasten.observe(flow);
 
     const bar = $(".takt-progress");
     let ticking = false;

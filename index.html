@@ -15,8 +15,9 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="familjen-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<noscript><style>.stage-wrap,.try,.build{display:none}.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<script>(function(){var d=document.documentElement;if(!matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]bewegung=1/.test(location.search))d.classList.add("motion")})()</script>
+<link rel="stylesheet" href="styles.css?v=4">
+<noscript><style>.stage-wrap,.try,.build{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -41,28 +42,32 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="kicker">Hallo, ich bin Felix. Ich automatisiere für Schweizer KMU.</p>
-      <h1>Dein Team gibt frei. <span class="h1-zwei">Den Rest erledigt der Ablauf.</span></h1>
+      <div class="intro">
+        <img src="felix.jpg" width="60" height="60" alt="">
+        <p><strong>Felix Biernath, Gleichlauf</strong>Ich automatisiere für Schweizer KMU.</p>
+      </div>
+      <h1><span class="ln"><span>Dein Team gibt frei.</span></span> <span class="ln h1-zwei"><span>Den Rest erledigt der Ablauf.</span></span></h1>
+      <span class="takt-draw" aria-hidden="true"></span>
       <p class="lead">Ich baue die Abläufe, die in deinem Betrieb heute von Hand laufen: Offerten, Rechnungen, Nachfassen, Berichte. Jede Automatik legt zuerst einen fertigen Entwurf bereit, und nichts geht raus, bevor jemand aus deinem Team es gesehen hat.</p>
       <p class="cta">
         <a class="btn" data-mail href="mailto:felix@gleichlauf.ch?subject=Gespr%C3%A4ch%20zur%20Automatisierung">20 Minuten Gespräch</a>
         <a class="btn-quiet" href="#probieren">Selbst ausprobieren</a>
       </p>
-      <div class="from">
-        <img src="marke-kachel.svg" width="52" height="52" alt="">
-        <p><strong>Felix Biernath, Gleichlauf</strong>Du schreibst direkt an mich und bekommst eine Antwort von mir.</p>
-      </div>
-      <p class="hero-facts">Erstes Gespräch unverbindlich. Gleichlauf ist neu, Referenzen gibt es noch nicht. Darum zeige ich dir vor einem Auftrag an deinen eigenen Beispielen, wie der Ablauf aussehen würde.</p>
+      <p class="hero-facts">Du schreibst direkt an mich und bekommst eine Antwort von mir. Erstes Gespräch unverbindlich. Gleichlauf ist neu, Referenzen gibt es noch nicht. Darum zeige ich dir vor einem Auftrag an deinen eigenen Beispielen, wie der Ablauf aussehen würde.</p>
     </div>
 
     <!-- Live-Ablauf -->
     <div class="stage-wrap" id="ablauf-live">
+      <div class="stage-top">
       <div class="stage-tabs" role="tablist" aria-label="Ablauf wählen">
         <button role="tab" id="tab-offerte" aria-controls="stage" aria-selected="true" data-fall="offerte">Offerte</button>
         <button role="tab" id="tab-rechnung" aria-controls="stage" aria-selected="false" tabindex="-1" data-fall="rechnung">Rechnung</button>
         <button role="tab" id="tab-nachfassen" aria-controls="stage" aria-selected="false" tabindex="-1" data-fall="nachfassen">Nachfassen</button>
         <button role="tab" id="tab-zahlen" aria-controls="stage" aria-selected="false" tabindex="-1" data-fall="zahlen">Zahlen</button>
       </div>
+      <button class="ctrl" id="stage-pause" type="button" aria-pressed="false" title="Pause"><span class="ctrl-ico" aria-hidden="true"></span><span class="ctrl-txt sr">Pause</span></button>
+      </div>
+      <div class="stage-frame" id="stage-frame">
       <div class="stage" id="stage" role="tabpanel" aria-labelledby="tab-offerte">
         <div class="z z-in">
           <p class="z-label"><span class="lane" aria-hidden="true"></span>Eingang</p>
@@ -83,36 +88,21 @@
           </div>
         </div>
       </div>
-      <div class="stage-ctrl">
-        <button class="ctrl" id="stage-pause" type="button" aria-pressed="false"><span class="ctrl-ico" aria-hidden="true"></span><span class="ctrl-txt">Pause</span></button>
-        <p class="stage-cap">Beispieldaten, erfundene Namen. So liegt der Entwurf morgens bei deinem Team.</p>
       </div>
+      <p class="stage-cap">Beispieldaten, erfundene Namen. So liegt der Entwurf morgens bei deinem Team.</p>
     </div>
   </div>
 </section>
 
-<!-- Ticker -->
-<div class="takt-band">
-  <div class="ticker" aria-label="Typische Aufgaben">
-    <ul class="tick-list">
-      <li>Offerten</li><li>Eingangsrechnungen</li><li>Mahnungen</li><li>Wochenzahlen</li><li>Terminbestätigungen</li><li>Lieferscheine</li><li>Stundenrapporte</li><li>Spesenbelege</li><li>Kundenanfragen</li><li>Bestellungen</li>
-    </ul>
-    <ul class="tick-list" aria-hidden="true">
-      <li>Offerten</li><li>Eingangsrechnungen</li><li>Mahnungen</li><li>Wochenzahlen</li><li>Terminbestätigungen</li><li>Lieferscheine</li><li>Stundenrapporte</li><li>Spesenbelege</li><li>Kundenanfragen</li><li>Bestellungen</li>
-    </ul>
-  </div>
-</div>
-
 <!-- Vier Abläufe -->
 <section id="ablaeufe" class="sec">
   <div class="wrap">
-    <p class="kicker">Vier Beispiele</p>
     <h2>Vier Aufgaben, die in vielen Betrieben Stunden fressen</h2>
     <p class="sec-lead">Das sind Beispiele, keine Pakete. Welche Aufgabe bei dir am meisten Zeit kostet, klären wir im Gespräch.</p>
 
     <div class="cases">
       <article class="case" id="fall-1">
-        <header><span class="case-no">1</span><h3>Kundenanfrage rein, Offertenentwurf raus</h3></header>
+        <header><h3>Kundenanfrage rein, Offertenentwurf raus</h3></header>
         <div class="ba">
           <div class="ba-heute"><h4>Heute</h4><p>Anfrage lesen, Angaben in die Vorlage tippen, Preise nachschlagen, PDF speichern, Mail schreiben.</p></div>
           <div class="ba-mit"><h4>Mit Automatik</h4><p>Die Angaben werden aus der Anfrage gelesen, die Preise kommen aus deiner Liste. Die Offerte liegt als Entwurf bereit.</p></div>
@@ -122,7 +112,7 @@
       </article>
 
       <article class="case" id="fall-2">
-        <header><span class="case-no">2</span><h3>Eingangsrechnungen erfassen und vorkontieren</h3></header>
+        <header><h3>Eingangsrechnungen erfassen und vorkontieren</h3></header>
         <div class="ba">
           <div class="ba-heute"><h4>Heute</h4><p>PDF öffnen, Lieferant, Betrag, Fälligkeit abtippen, Konto wählen, auf Doppelte achten.</p></div>
           <div class="ba-mit"><h4>Mit Automatik</h4><p>Rechnungen aus dem Postfach werden gelesen, Doppelte erkannt, Konto vorgeschlagen. Deine Buchhaltung gibt frei.</p></div>
@@ -132,7 +122,7 @@
       </article>
 
       <article class="case" id="fall-3">
-        <header><span class="case-no">3</span><h3>Offene Offerten und Rechnungen nachfassen</h3></header>
+        <header><h3>Offene Offerten und Rechnungen nachfassen</h3></header>
         <div class="ba">
           <div class="ba-heute"><h4>Heute</h4><p>Wer hat auf die Offerte nie geantwortet, wer nicht bezahlt? Es fällt erst auf, wenn jemand daran denkt.</p></div>
           <div class="ba-mit"><h4>Mit Automatik</h4><p>Jeden Montag eine Liste, zu jeder Zeile ein Entwurf fürs Nachfassen, im Ton deines Hauses.</p></div>
@@ -142,7 +132,7 @@
       </article>
 
       <article class="case" id="fall-4">
-        <header><span class="case-no">4</span><h3>Wochenzahlen jeden Montag um 7 Uhr in der Mailbox</h3></header>
+        <header><h3>Wochenzahlen jeden Montag um 7 Uhr in der Mailbox</h3></header>
         <div class="ba">
           <div class="ba-heute"><h4>Heute</h4><p>Jemand zieht Zahlen aus dem System, kopiert sie in Excel und schickt sie los. Fehlt die Person, fehlt der Bericht.</p></div>
           <div class="ba-mit"><h4>Mit Automatik</h4><p>Auftragsbestand, Umsatz und offene Posten kommen von selbst, mit den Zahlen, die sich geändert haben.</p></div>
@@ -151,13 +141,13 @@
         <button class="case-live" type="button" data-zeige="zahlen">Live ansehen</button>
       </article>
     </div>
+    <p class="cases-more">Ebenfalls gut geeignet: Mahnungen, Terminbestätigungen, Lieferscheine, Stundenrapporte, Spesenbelege und Bestellungen.</p>
   </div>
 </section>
 
 <!-- Ausprobieren -->
 <section id="probieren" class="sec sec-paper">
   <div class="wrap">
-    <p class="kicker">Ausprobieren</p>
     <h2>Füge einen eigenen Text ein und schau zu</h2>
     <p class="sec-lead">Eine Anfrage, eine Rechnung, eine Mahnung: Der Ablauf liest heraus, was darin steckt. Das passiert nur in deinem Browser, nichts wird gesendet.</p>
 
@@ -188,7 +178,6 @@
 <section id="rechner" class="sec sec-dark">
   <div class="wrap calc">
     <div class="calc-in">
-      <p class="kicker kicker-hell">Rechner</p>
       <h2>Was kostet dich die Handarbeit heute?</h2>
       <p class="sec-lead sec-lead-hell">Stell deine Zahlen ein. Das Ergebnis ist eine Rechnung mit deinen Annahmen, keine Zusage.</p>
 
@@ -220,7 +209,6 @@
 <!-- Baukasten -->
 <section id="baukasten" class="sec">
   <div class="wrap">
-    <p class="kicker">Baukasten</p>
     <h2>Bau deinen Ablauf zusammen</h2>
     <p class="sec-lead">Wähle, was den Ablauf auslöst, was er tut und wohin das Ergebnis geht. Am Ende gibt immer dein Team frei.</p>
 
@@ -265,7 +253,6 @@
 <!-- Vorgehen -->
 <section id="vorgehen" class="sec sec-paper">
   <div class="wrap">
-    <p class="kicker">Vorgehen</p>
     <h2>So läuft es ab</h2>
     <ol class="steps">
       <li><h3>Gespräch, 20 Minuten</h3><p>Wir suchen die eine Aufgabe, die bei dir am meisten Zeit frisst. Ich sage dir ehrlich, ob sie sich automatisieren lässt, und wenn nicht, warum nicht.</p></li>
@@ -280,8 +267,7 @@
 <section id="ueber-mich" class="sec">
   <div class="wrap two">
     <div class="about">
-      <img class="about-tile" src="marke-kachel.svg" width="96" height="96" alt="">
-      <p class="kicker">Über mich</p>
+      <img class="about-photo" src="felix.jpg" width="237" height="237" alt="Porträt von Felix Biernath" loading="lazy">
       <h2>Hallo, ich bin Felix.</h2>
       <p>Ich baue Automatisierungen für Abläufe, die in Schweizer KMU noch von Hand erledigt werden: Anfragen abtippen, Rechnungen erfassen, Zahlen zusammenkopieren. Gleichlauf ist mein Einzelunternehmen in Mellingen AG.</p>
       <p>Bei mir gibt es kein Verkaufsteam und keine Hotline. Du schreibst mir und bekommst eine Antwort von mir. Und weil ich den Ablauf baue, sprichst du von Anfang bis Ende mit derselben Person.</p>
@@ -289,7 +275,6 @@
       <p class="sign">Felix Biernath</p>
     </div>
     <div>
-      <p class="kicker">Haltung</p>
       <h2>Was bei mir anders ist</h2>
       <ul class="plain">
         <li><strong>Freigabe statt Autopilot.</strong> Nichts geht an deine Kundschaft, ohne dass dein Team es gesehen hat.</li>
@@ -305,7 +290,6 @@
 <section id="fragen" class="sec sec-paper">
   <div class="wrap faq-wrap">
     <div>
-      <p class="kicker">Fragen</p>
       <h2>Was mich KMU oft fragen</h2>
       <p class="sec-lead">Steht deine Frage nicht dabei, schreib sie mir.</p>
     </div>
@@ -349,6 +333,6 @@
   </div>
 </footer>
 
-<script src="script.js" defer></script>
+<script src="script.js?v=4" defer></script>
 </body>
 </html>
