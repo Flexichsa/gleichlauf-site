@@ -16,7 +16,7 @@
       text: ["Guten Tag, wir möchten unser ", ["Badezimmer (6 m²)", "arbeit"], " im Haus an der ", ["Musterstrasse 12, 5000 Aarau", "objekt"], " sanieren. ", ["Dusche statt Wanne, neue Platten, Wand-WC", "wunsch"], ". Start gerne im ", ["März", "start"], ". Freundliche Grüsse, ", ["Familie Beispiel", "kunde"]],
       chips: [["kunde", "Kunde", "Familie Beispiel"], ["objekt", "Objekt", "Musterstrasse 12, Aarau"], ["arbeit", "Arbeit", "Badsanierung, 6 m²"], ["wunsch", "Wünsche", "Dusche, Platten, Wand-WC"], ["start", "Start", "März 2027"]],
       kopf: "Offerte O-2026-118, Entwurf",
-      out: { typ: "tabelle", zeilen: [["Demontage und Entsorgung", "1'450.00"], ["Dusche bodeneben mit Armatur", "3'980.00"], ["Wand-WC, Unterputz-Spülkasten", "1'260.00"], ["Plattenarbeiten, 6 m²", "2'700.00"]], total: ["Total exkl. MWST", "9'390.00"], hinweis: "Preise aus Ihrer Preisliste" },
+      out: { typ: "tabelle", zeilen: [["Demontage und Entsorgung", "1'450.00"], ["Dusche bodeneben mit Armatur", "3'980.00"], ["Wand-WC, Unterputz-Spülkasten", "1'260.00"], ["Plattenarbeiten, 6 m²", "2'700.00"]], total: ["Total exkl. MWST", "9'390.00"], hinweis: "Preise aus deiner Preisliste" },
       done: "Nach Freigabe an Familie Beispiel gesendet",
     },
     rechnung: {
@@ -24,11 +24,11 @@
       text: ["", ["Muster Werkzeug AG", "lieferant"], ", Rechnung Nr. ", ["4471", "nr"], ". Werkzeug und Verbrauchsmaterial, geliefert am 18.11.2026. Total ", ["CHF 1'284.50", "betrag"], ", zahlbar bis ", ["24.12.2026", "faellig"], "."],
       chips: [["lieferant", "Lieferant", "Muster Werkzeug AG"], ["nr", "Rechnungsnr.", "4471"], ["betrag", "Betrag", "CHF 1'284.50"], ["faellig", "Fällig", "24.12.2026"], ["", "Konto (Vorschlag)", "4000 Materialaufwand"], ["", "Schon erfasst?", "Nein, geprüft"]],
       kopf: "Buchungsentwurf Kreditoren",
-      out: { typ: "tabelle", zeilen: [["Soll 4000 Materialaufwand", "1'284.50"], ["Haben 2000 Kreditoren", "1'284.50"]], total: ["Zahlung vorgemerkt für", "24.12.2026"], hinweis: "Konto nach Ihrem Kontenplan vorgeschlagen" },
+      out: { typ: "tabelle", zeilen: [["Soll 4000 Materialaufwand", "1'284.50"], ["Haben 2000 Kreditoren", "1'284.50"]], total: ["Zahlung vorgemerkt für", "24.12.2026"], hinweis: "Konto nach deinem Kontenplan vorgeschlagen" },
       done: "Nach Freigabe in die Buchhaltung übernommen",
     },
     nachfassen: {
-      datei: "Montagsliste", meta: "Mo 07:00 · aus Ihrer Offertenliste",
+      datei: "Montagsliste", meta: "Mo 07:00 · aus deiner Offertenliste",
       text: ["Ohne Antwort oder über der Frist: ", ["Offerte 097, A. Muster, 16 Tage", "o1"], " · ", ["Offerte 101, Beispiel Immobilien AG, 21 Tage", "o2"], " · ", ["Rechnung 204, Muster Bau AG, 9 Tage überfällig", "r1"]],
       chips: [["o1", "Offerte 097", "16 Tage offen"], ["o2", "Offerte 101", "21 Tage offen"], ["r1", "Rechnung 204", "9 Tage überfällig"], ["", "Entwürfe", "3 bereit"]],
       kopf: "Entwurf Nachfassen, Offerte 097",
@@ -36,7 +36,7 @@
       done: "Nach Freigabe gesendet",
     },
     zahlen: {
-      datei: "Auftragsliste und offene Posten", meta: "Mo 07:00 · aus Ihrem System",
+      datei: "Auftragsliste und offene Posten", meta: "Mo 07:00 · aus deinem System",
       text: ["Stand KW 48. Auftragsbestand ", ["CHF 412'000", "bestand"], " (+3.1 % zur Vorwoche). Umsatz der Woche ", ["CHF 58'300", "umsatz"], ". Offene Posten ", ["CHF 96'400", "op"], ", davon ", ["3 Rechnungen über 30 Tage", "alt"], "."],
       chips: [["bestand", "Auftragsbestand", "CHF 412'000"], ["umsatz", "Umsatz KW 48", "CHF 58'300"], ["op", "Offene Posten", "CHF 96'400"], ["alt", "Über 30 Tage", "3 Rechnungen"]],
       kopf: "Wochenzahlen KW 48, Entwurf",
@@ -195,7 +195,7 @@
     const std = Math.round(frei), chf = Math.round((frei * s) / 10) * 10;
     tween(out.std, "std", std); tween(out.chf, "chf", chf);
     out.regel.textContent = `${m} Vorgänge × ${min} Minuten = ${fmt(stdMonat, 1)} Stunden im Monat. Mit Automatik bleiben ${p} % davon fürs Prüfen.`;
-    const body = `Guten Tag Herr Biernath\n\nMeine Rechnung zum Thema ${PRESETS[calcFall].name}: ${m} Vorgänge pro Monat à ${min} Minuten, ${p} % Prüfzeit, interner Ansatz CHF ${s}. Ergebnis: rund ${fmt(std)} Stunden pro Jahr, Gegenwert ca. CHF ${fmt(chf)}.\n\nDas würde ich gerne besprechen.\n`;
+    const body = `Hallo Felix\n\nMeine Rechnung zum Thema ${PRESETS[calcFall].name}: ${m} Vorgänge pro Monat à ${min} Minuten, ${p} % Prüfzeit, interner Ansatz CHF ${s}. Ergebnis: rund ${fmt(std)} Stunden pro Jahr, Gegenwert ca. CHF ${fmt(chf)}.\n\nDas würde ich gerne besprechen.\n`;
     out.mail.href = `mailto:${MAIL}?subject=${encodeURIComponent("Rechnung zur Automatisierung: " + PRESETS[calcFall].name)}&body=${encodeURIComponent(body)}`;
   }
   Object.values(R).forEach((i) => i.addEventListener("input", rechne));
@@ -211,7 +211,7 @@
   $$("[data-thema]").forEach((b) => b.addEventListener("click", () => {
     $$("[data-thema]").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
     const t = b.dataset.thema;
-    close.href = `mailto:${MAIL}?subject=${encodeURIComponent("Gespräch zur Automatisierung: " + t)}&body=${encodeURIComponent("Guten Tag Herr Biernath\n\nBei uns frisst am meisten Zeit: " + t + "\n\n")}`;
+    close.href = `mailto:${MAIL}?subject=${encodeURIComponent("Gespräch zur Automatisierung: " + t)}&body=${encodeURIComponent("Hallo Felix\n\nBei uns frisst am meisten Zeit: " + t + "\n\n")}`;
   }));
   $$("[data-thema]").forEach((b) => b.setAttribute("aria-pressed", "false"));
 
@@ -246,7 +246,7 @@
   }
   function zeigeLesen() {
     const text = tryText.value, t = lies(text);
-    if (!text.trim()) { tryMarked.innerHTML = '<span class="empty">Fügen Sie links einen Text ein oder wählen Sie ein Beispiel.</span>'; tryFound.innerHTML = ""; tryHead.textContent = "Gelesen"; return; }
+    if (!text.trim()) { tryMarked.innerHTML = '<span class="empty">Füge links einen Text ein oder wähle ein Beispiel.</span>'; tryFound.innerHTML = ""; tryHead.textContent = "Gelesen"; return; }
     let html = "", pos = 0;
     t.forEach((x) => { html += esc(text.slice(pos, x.s)) + `<mark class="${x.klasse}" title="${esc(x.label)}">${esc(x.t)}</mark>`; pos = x.e; });
     html += esc(text.slice(pos));
@@ -255,7 +255,7 @@
     tryFound.innerHTML = t.slice(0, 18).map((x) => `<li class="${x.klasse}"><span class="f-k">${esc(x.label)}</span><span class="f-v">${esc(x.t.trim())}</span></li>`).join("");
     tryHead.textContent = t.length ? `Gelesen: ${t.length} ${t.length === 1 ? "Angabe" : "Angaben"}` : "Gelesen: nichts Erkennbares";
     const kurz = Object.entries(gruppen).map(([k, n]) => `${n}× ${k}`).join(", ") || "noch nichts";
-    tryMail.href = `mailto:${MAIL}?subject=${encodeURIComponent("Gespräch zur Automatisierung: Texte lesen")}&body=${encodeURIComponent("Guten Tag Herr Biernath\n\nIch habe auf Ihrer Seite einen Text ausprobiert (gelesen wurden: " + kurz + ").\nSo etwas würde ich gerne für unsere Texte besprechen.\n")}`;
+    tryMail.href = `mailto:${MAIL}?subject=${encodeURIComponent("Gespräch zur Automatisierung: Texte lesen")}&body=${encodeURIComponent("Hallo Felix\n\nIch habe auf deiner Seite einen Text ausprobiert (gelesen wurden: " + kurz + ").\nSo etwas würde ich gerne für unsere Texte besprechen.\n")}`;
   }
   tryText.addEventListener("input", () => { $$("[data-sample]").forEach((b) => b.setAttribute("aria-pressed", "false")); zeigeLesen(); });
   $$("[data-sample]").forEach((b) => b.addEventListener("click", () => {
@@ -268,17 +268,17 @@
 
   /* ---------- Baukasten ---------- */
   const BAU = {
-    trig: { pdf: ["Mail mit PDF", "Wenn eine Mail mit PDF eintrifft,"], form: ["Anfrage übers Formular", "Wenn eine Anfrage über Ihr Formular kommt,"], excel: ["Neue Excel-Zeile", "Wenn in Ihrer Excel-Liste eine Zeile dazukommt,"], montag: ["Montag, 7 Uhr", "Jeden Montag um 7 Uhr"] },
+    trig: { pdf: ["Mail mit PDF", "Wenn eine Mail mit PDF eintrifft,"], form: ["Anfrage übers Formular", "Wenn eine Anfrage über dein Formular kommt,"], excel: ["Neue Excel-Zeile", "Wenn in deiner Excel-Liste eine Zeile dazukommt,"], montag: ["Montag, 7 Uhr", "Jeden Montag um 7 Uhr"] },
     akt: { lesen: ["Angaben lesen", "liest der Ablauf die Angaben heraus"], entwurf: ["Entwurf erstellen", "erstellt der Ablauf einen fertigen Entwurf"], liste: ["Liste bilden", "bildet der Ablauf eine Liste mit allem Offenen"], zahlen: ["Zahlen zusammenfassen", "fasst der Ablauf die Zahlen zusammen"] },
-    ziel: { postfach: ["Entwurf im Postfach", "und legt das Ergebnis als Entwurf in Ihrem Postfach ab"], buchhaltung: ["Ihre Buchhaltung", "und übergibt das Ergebnis Ihrer Buchhaltung zur Übernahme"], excel: ["Ihre Excel-Liste", "und trägt das Ergebnis in Ihre Excel-Liste ein"], team: ["Mail an Ihr Team", "und schickt das Ergebnis per Mail an Ihr Team"] }
+    ziel: { postfach: ["Entwurf im Postfach", "und legt das Ergebnis als Entwurf in deinem Postfach ab"], buchhaltung: ["Deine Buchhaltung", "und übergibt das Ergebnis deiner Buchhaltung zur Übernahme"], excel: ["Deine Excel-Liste", "und trägt das Ergebnis in deine Excel-Liste ein"], team: ["Mail an dein Team", "und schickt das Ergebnis per Mail an dein Team"] }
   };
   const wahl = { trig: "pdf", akt: "lesen", ziel: "postfach" };
   const bauMail = $("#build-mail"), bauSatz = $("#build-sentence");
   function baue(animiert) {
     ["trig", "akt", "ziel"].forEach((g) => { $("#n-" + g).textContent = BAU[g][wahl[g]][0]; });
-    const satz = `${BAU.trig[wahl.trig][1]} ${BAU.akt[wahl.akt][1]} ${BAU.ziel[wahl.ziel][1]}. Danach gibt Ihr Team frei.`;
+    const satz = `${BAU.trig[wahl.trig][1]} ${BAU.akt[wahl.akt][1]} ${BAU.ziel[wahl.ziel][1]}. Danach gibt dein Team frei.`;
     bauSatz.textContent = satz;
-    bauMail.href = `mailto:${MAIL}?subject=${encodeURIComponent("Ablauf besprechen")}&body=${encodeURIComponent("Guten Tag Herr Biernath\n\nIch habe auf Ihrer Seite einen Ablauf zusammengestellt:\n" + satz + "\n\nDas würde ich gerne mit Ihnen besprechen.\n")}`;
+    bauMail.href = `mailto:${MAIL}?subject=${encodeURIComponent("Ablauf besprechen")}&body=${encodeURIComponent("Hallo Felix\n\nIch habe auf deiner Seite einen Ablauf zusammengestellt:\n" + satz + "\n\nDas würde ich gerne mit dir besprechen.\n")}`;
     if (animiert && !reduce.matches) $$(".flow .node").forEach((n, i) => { n.classList.remove("pulse"); setTimeout(() => n.classList.add("pulse"), 90 * i); setTimeout(() => n.classList.remove("pulse"), 90 * i + 520); });
   }
   $$("[data-g]").forEach((b) => b.addEventListener("click", () => {
